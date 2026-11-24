@@ -491,6 +491,21 @@ var LEAD_GOAL = "zayavka";
     });
   }
 
+  /* ---------- защита от спама (24.11.2026, порог 4 секунды по слову Ивана) ----------
+     Сервера у сайта нет, поэтому проверка на стороне браузера: заявка уходит и цель Метрики срабатывает, только если
+     скрытое поле company_url пустое, с загрузки страницы прошло не меньше 4 секунд и было живое действие посетителя.
+     Иначе посетитель видит обычное «Спасибо», но заявка никуда не отправляется. */
+  let humanEvent = false;
+  ["pointerdown", "keydown", "touchstart", "mousemove", "scroll"].forEach((t) =>
+    window.addEventListener(t, (e) => { if (e.isTrusted) humanEvent = true; }, { passive: true, capture: true })
+  );
+  function passesGuard(form) {
+    const hp = form.querySelector('input[name="company_url"]');
+    if (hp && hp.value) return false;
+    if (performance.now() < 4000) return false;
+    return humanEvent;
+  }
+
   /* ---------- страница «Спасибо» ----------
      Открываем её в новой вкладке: исходная остаётся на месте, и запросы из
      sendLead не обрываются — навигация в текущей вкладке отменила бы
@@ -500,6 +515,8 @@ var LEAD_GOAL = "zayavka";
      вызов (в setTimeout или .then), браузер перестанет считать окно
      следствием действия пользователя и заблокирует его как всплывающее. */
   function openThanks(sending) {
+    // метка для thanks.html: туда пускаем только после отправки формы (прямые заходы ботов не считаются целью)
+    try { localStorage.setItem("lumier:lead", String(Date.now())); } catch (e) {}
     // ym(112009045, 'reachGoal', 'zayavka') — цель-событие дублирует цель по
     // просмотру thanks.html: если вкладку всё же заблокировали, заявка не
     // пропадёт из отчётов Метрики. Проверка typeof — на случай, если счётчик
@@ -541,6 +558,12 @@ var LEAD_GOAL = "zayavka";
       }
       if (agree && !agree.checked) {
         agree.closest(".agree").classList.add("is-error");
+        return;
+      }
+      if (!passesGuard(form)) {
+        form.reset();
+        if (!modal.hidden) closeModal();
+        showToast();
         return;
       }
       openThanks(sendLead(collectLead(form, source)));
@@ -633,6 +656,13 @@ var LEAD_GOAL = "zayavka";
       }
       if (!agree.checked) {
         agree.closest(".agree").classList.add("is-error");
+        return;
+      }
+      if (!passesGuard(quiz.form)) {
+        showToast();
+        quiz.form.reset();
+        quiz.cur = 0;
+        showStep(0);
         return;
       }
       openThanks(

@@ -462,6 +462,7 @@
     <div class="calc__card" id="quiz">
       <div class="quiz__progress"><span class="quiz__bar" id="quizBar"></span></div>
       <form id="quizForm" novalidate>
+        <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label>Сайт компании<input type="text" name="company_url" tabindex="-1" autocomplete="off"></label></div>
         <!-- step 1 -->
         <fieldset class="quiz__step is-active" data-step="1">
           <legend>Что украшаем?</legend>
@@ -1110,6 +1111,7 @@
       </div>
     </div>
     <form class="cta__form" id="leadForm" novalidate>
+      <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label>Сайт компании<input type="text" name="company_url" tabindex="-1" autocomplete="off"></label></div>
       <h3>Получить бесплатный эскиз и&nbsp;смету</h3>
       <input type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name">
       <input type="tel" name="phone" id="leadPhone" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
@@ -1196,6 +1198,7 @@
     <h3 id="modalTitle">Рассчитаем стоимость за&nbsp;1&nbsp;минуту</h3>
     <p class="modal__sub">Оставьте номер — перезвоним в&nbsp;течение 15&nbsp;минут, ответим на&nbsp;вопросы, назовём вилку цены и&nbsp;запишем на&nbsp;бесплатный замер с&nbsp;образцами.</p>
     <form id="modalForm" novalidate>
+      <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label>Сайт компании<input type="text" name="company_url" tabindex="-1" autocomplete="off"></label></div>
       <input type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name">
       <input type="tel" name="phone" id="modalPhone" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
       <button type="submit" class="btn btn--gold btn--full">Получить расчёт</button>
